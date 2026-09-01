@@ -11,15 +11,15 @@ Part of [Zouziszzm/tools](https://github.com/Zouziszzm/tools).
 ### Homebrew (macOS / Linux)
 
 ```bash
-brew tap zouziszzm/tap
-brew trust zouziszzm/tap
+brew tap zouziszzm/tools https://github.com/Zouziszzm/tools
+brew trust zouziszzm/tools
 brew install brewman
 ```
 
 ### Scoop (Windows)
 
 ```powershell
-scoop bucket add zouziszzm https://github.com/Zouziszzm/scoop-bucket
+scoop bucket add zouziszzm https://github.com/Zouziszzm/tools
 scoop install brewman
 ```
 
@@ -80,8 +80,8 @@ Still: removing a “safe” leaf you still use can break apps. Prefer project `
 
 ```bash
 npm install
-npm run build   # compile TypeScript to dist/
-npm run dev     # run via tsx without building
+npm run build
+npm run dev
 ```
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). Use Docker for package-manager experiments so you do not touch your host.
