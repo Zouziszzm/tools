@@ -9,7 +9,7 @@ license=('MIT')
 depends=('nodejs')
 makedepends=('npm')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Zouziszzm/tools/archive/refs/tags/brewman-v$pkgver.tar.gz")
-sha256sums=('REPLACE_ME')
+sha256sums=('ff37f9f37b9e814d4e90be4c25f929f1164919f063c6cb85bdf26faf9e29e93c')
 
 build() {
   cd "tools-brewman-v$pkgver/brewman"

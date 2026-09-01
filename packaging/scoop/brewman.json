@@ -7,15 +7,14 @@
     "nodejs"
   ],
   "url": "https://github.com/Zouziszzm/tools/archive/refs/tags/brewman-v1.2.0.zip",
-  "hash": "REPLACE_ME",
+  "hash": "0fe6cec5deb8ace6646a3a8f0493cbf25d9986189e4da23c810ccddaf4a2ea8c",
   "extract_dir": "tools-brewman-v1.2.0\\brewman",
   "pre_install": [
     "Push-Location \"$dir\"; npm ci; npm run build; Pop-Location"
   ],
   "bin": "dist\\bin\\brewman.js",
   "checkver": {
-    "url": "https://api.github.com/repos/Zouziszzm/tools/releases",
-    "jsonpath": "$[?(@.tag_name =~ /^brewman-v/)].tag_name",
+    "github": "https://github.com/Zouziszzm/tools",
     "regex": "brewman-v([\\d.]+)"
   },
   "autoupdate": {
