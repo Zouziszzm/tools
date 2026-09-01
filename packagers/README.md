@@ -8,6 +8,8 @@ Install definitions for tools in this monorepo.
 | [`scoop/`](./scoop) | Scoop manifests |
 | [`aur/`](./aur) | Arch PKGBUILD templates |
 
+These are third-party definitions, not official Homebrew or Scoop packages. Users must tap/add this repo first.
+
 Root copies required by those tools:
 
 - `Formula/` — so `brew tap zouziszzm/tools https://github.com/Zouziszzm/tools` works

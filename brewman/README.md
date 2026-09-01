@@ -8,7 +8,11 @@ Part of [Zouziszzm/tools](https://github.com/Zouziszzm/tools).
 
 ## Install
 
+Not in official Homebrew or official Scoop. A plain `brew install brewman` or `scoop install brewman` will not work until you add this repo as a tap/bucket.
+
 ### Homebrew (macOS / Linux)
+
+Pass the repo URL. Without it, Homebrew looks for `zouziszzm/homebrew-tools`, which does not exist. `brew trust` is required for this third-party tap.
 
 ```bash
 brew tap zouziszzm/tools https://github.com/Zouziszzm/tools
@@ -17,6 +21,8 @@ brew install brewman
 ```
 
 ### Scoop (Windows)
+
+Not in Scoop Main/Extras. This repo is the bucket.
 
 ```powershell
 scoop bucket add zouziszzm https://github.com/Zouziszzm/tools

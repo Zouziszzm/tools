@@ -6,6 +6,8 @@ Also mirrored at repo root `Formula/brewman.rb` for tapping this monorepo.
 
 ## Install
 
+Not in `homebrew/core`. `brew install brewman` alone will not work. The URL is required (`brew tap zouziszzm/tools` with no URL looks for `zouziszzm/homebrew-tools`). `brew trust` is required on current Homebrew.
+
 ```bash
 brew tap zouziszzm/tools https://github.com/Zouziszzm/tools
 brew trust zouziszzm/tools
