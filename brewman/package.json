@@ -1,0 +1,62 @@
+{
+  "name": "brewman",
+  "version": "1.2.0",
+  "description": "Cross-platform nvim-style cleaner for system packages and node_modules (macOS, Linux, Windows)",
+  "type": "module",
+  "bin": {
+    "brewman": "./dist/bin/brewman.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/bin/brewman.js",
+    "dev": "tsx bin/brewman.ts",
+    "link": "npm link",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "brew",
+    "homebrew",
+    "apt",
+    "pacman",
+    "dnf",
+    "winget",
+    "scoop",
+    "node_modules",
+    "disk",
+    "cleanup",
+    "cli",
+    "macos",
+    "linux",
+    "windows",
+    "tui"
+  ],
+  "author": "Zouziszzm (https://github.com/Zouziszzm)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zouziszzm/brewman.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zouziszzm/brewman/issues"
+  },
+  "homepage": "https://github.com/Zouziszzm/brewman#readme",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.10.0",
+    "chalk": "^5.4.1",
+    "commander": "^13.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
