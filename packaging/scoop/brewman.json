@@ -1,0 +1,25 @@
+{
+  "version": "1.2.0",
+  "description": "Cross-platform nvim-style cleaner for system packages and node_modules",
+  "homepage": "https://github.com/Zouziszzm/tools/tree/main/brewman",
+  "license": "MIT",
+  "depends": [
+    "nodejs"
+  ],
+  "url": "https://github.com/Zouziszzm/tools/archive/refs/tags/brewman-v1.2.0.zip",
+  "hash": "REPLACE_ME",
+  "extract_dir": "tools-brewman-v1.2.0\\brewman",
+  "pre_install": [
+    "Push-Location \"$dir\"; npm ci; npm run build; Pop-Location"
+  ],
+  "bin": "dist\\bin\\brewman.js",
+  "checkver": {
+    "url": "https://api.github.com/repos/Zouziszzm/tools/releases",
+    "jsonpath": "$[?(@.tag_name =~ /^brewman-v/)].tag_name",
+    "regex": "brewman-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/Zouziszzm/tools/archive/refs/tags/brewman-v$version.zip",
+    "extract_dir": "tools-brewman-v$version\\brewman"
+  }
+}

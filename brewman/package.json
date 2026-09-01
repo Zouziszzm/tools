@@ -39,12 +39,13 @@
   "author": "Zouziszzm (https://github.com/Zouziszzm)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Zouziszzm/brewman.git"
+    "url": "git+https://github.com/Zouziszzm/tools.git",
+    "directory": "brewman"
   },
   "bugs": {
-    "url": "https://github.com/Zouziszzm/brewman/issues"
+    "url": "https://github.com/Zouziszzm/tools/issues"
   },
-  "homepage": "https://github.com/Zouziszzm/brewman#readme",
+  "homepage": "https://github.com/Zouziszzm/tools/tree/main/brewman",
   "license": "MIT",
   "engines": {
     "node": ">=18"

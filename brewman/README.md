@@ -4,22 +4,32 @@ Terminal UI to list system packages and `node_modules`, show disk usage, and rem
 
 Supports macOS (Homebrew), Linux (APT, pacman, DNF/YUM, apk), and Windows (winget, Scoop).
 
+Part of [Zouziszzm/tools](https://github.com/Zouziszzm/tools).
+
 ## Install
 
+### Homebrew (macOS / Linux)
+
 ```bash
-git clone https://github.com/Zouziszzm/brewman.git
-cd brewman
+brew tap zouziszzm/tap
+brew install brewman
+```
+
+### Scoop (Windows)
+
+```powershell
+scoop bucket add zouziszzm https://github.com/Zouziszzm/scoop-bucket
+scoop install brewman
+```
+
+### From source
+
+```bash
+git clone https://github.com/Zouziszzm/tools.git
+cd tools/brewman
 npm install
 npm run build
 npm link
-```
-
-After publishing to npm:
-
-```bash
-npm install -g brewman
-# or
-pnpm add -g brewman
 ```
 
 Requires Node.js 18+.

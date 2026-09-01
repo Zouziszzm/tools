@@ -1,0 +1,29 @@
+# Maintainer: Zouziszzm
+pkgname=brewman
+pkgver=1.2.0
+pkgrel=1
+pkgdesc="Cross-platform nvim-style cleaner for system packages and node_modules"
+arch=('any')
+url="https://github.com/Zouziszzm/tools"
+license=('MIT')
+depends=('nodejs')
+makedepends=('npm')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/Zouziszzm/tools/archive/refs/tags/brewman-v$pkgver.tar.gz")
+sha256sums=('REPLACE_ME')
+
+build() {
+  cd "tools-brewman-v$pkgver/brewman"
+  npm ci
+  npm run build
+}
+
+package() {
+  cd "tools-brewman-v$pkgver/brewman"
+  install -d "$pkgdir/usr/lib/$pkgname"
+  cp -a dist node_modules package.json "$pkgdir/usr/lib/$pkgname/"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/brewman" <<EOF
+#!/bin/sh
+exec node /usr/lib/$pkgname/dist/bin/brewman.js "\$@"
+EOF
+}
