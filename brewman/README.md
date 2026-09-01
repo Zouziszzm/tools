@@ -12,6 +12,7 @@ Part of [Zouziszzm/tools](https://github.com/Zouziszzm/tools).
 
 ```bash
 brew tap zouziszzm/tap
+brew trust zouziszzm/tap
 brew install brewman
 ```
 
