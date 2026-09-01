@@ -6,8 +6,6 @@ Also mirrored at repo root `brewman.json` for using this monorepo as a bucket.
 
 ## Install
 
-Not in official Scoop (Main/Extras). `scoop install brewman` alone will not work until this repo is added as a bucket.
-
 ```powershell
 scoop bucket add zouziszzm https://github.com/Zouziszzm/tools
 scoop install brewman
