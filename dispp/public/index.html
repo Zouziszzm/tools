@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <title>Dispp — Mac Screen Share for S Pen</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="mac-host">
+  <div class="host-shell">
+    <header class="host-header">
+      <div class="brand">
+        <img src="/icon.svg" alt="Dispp" />
+        <div>
+          <div class="brand-title">Dispp</div>
+          <div class="brand-sub">Share Mac screen to tablet • Write with S Pen in any Mac app</div>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <div id="pill-tablet" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="pill-tablet-label">No tablet connected</span>
+        </div>
+        <div id="pill-access" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="pill-access-label">Checking Accessibility…</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="host-grid">
+      <!-- Left: Screen Share Controls & Live Preview -->
+      <section class="panel main-panel">
+        <div class="panel-top">
+          <h2>1. Share Your Mac Screen</h2>
+          <div class="controls-row">
+            <select id="stream-mode" title="Streaming transport">
+              <option value="usb-ws">Mode: USB Direct (Works Offline)</option>
+              <option value="webrtc">Mode: WebRTC (60fps Wi-Fi)</option>
+            </select>
+            <select id="stream-quality" title="Image sharpness & speed">
+              <option value="high">Quality: Crisp Text (Recommended)</option>
+              <option value="balanced">Quality: Balanced (Faster)</option>
+              <option value="ultra">Quality: Ultra Sharp</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="preview-box" id="preview-box">
+          <video id="preview-video" autoplay playsinline muted></video>
+          <div id="preview-placeholder" class="preview-placeholder">
+            <div style="font-size:38px; margin-bottom:10px;">🖥️ → 📱</div>
+            <h3>Ready to cast your Mac screen</h3>
+            <p class="muted" style="max-width:420px; margin:8px auto 18px;">
+              Click <b>Start Screen Share</b> and choose your <b>Entire Screen</b> so your S Pen coordinates match your Mac display 1-to-1. Then open any PDF viewer on Mac (Preview, Acrobat, Chrome, GoodNotes…) and write on it with your S Pen!
+            </p>
+            <button id="btn-share-big" class="primary lg">Start Screen Share</button>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <div class="controls-row">
+            <button id="btn-share" class="primary">Start Screen Share</button>
+            <button id="btn-stop" class="danger" style="display:none;">Stop Sharing</button>
+            <label class="toggle-label">
+              <input id="chk-control" type="checkbox" checked />
+              <span>Allow S Pen to control Mac cursor</span>
+            </label>
+          </div>
+          <div id="stream-stats" class="muted">Idle</div>
+        </div>
+      </section>
+
+      <!-- Right: Permissions & Tablet Connection -->
+      <aside class="side-stack">
+        <!-- Accessibility Card -->
+        <section class="panel" id="access-card">
+          <h3>2. Mac Pen Control Permission</h3>
+          <div id="access-status-text" class="muted">Checking macOS Accessibility permission…</div>
+          <div class="controls-row" style="margin-top:10px;">
+            <button id="btn-access-open" class="primary">Enable Accessibility</button>
+            <button id="btn-access-check">Re-check</button>
+          </div>
+        </section>
+
+        <!-- USB Cable Card -->
+        <section class="panel">
+          <div class="panel-top" style="margin-bottom:8px;">
+            <h3>3. Connect Tablet (USB Cable)</h3>
+            <span class="badge">Zero Lag</span>
+          </div>
+          <div id="usb-status-area" class="muted">Checking USB devices…</div>
+          <div class="code-box" id="usb-url-box" style="margin:10px 0;">http://localhost:3456/tablet</div>
+          <div class="controls-row">
+            <button id="btn-usb-launch" class="primary" disabled>Open on USB Tablet</button>
+            <button id="btn-usb-refresh">Refresh USB</button>
+          </div>
+          <div id="usb-help" class="muted" style="margin-top:8px;"></div>
+        </section>
+
+        <!-- Wi-Fi QR Card -->
+        <section class="panel">
+          <h3>Or Connect Over Wi-Fi</h3>
+          <div class="wifi-row">
+            <div class="qr-wrap">
+              <img id="wifi-qr" alt="Wi-Fi QR Code" />
+            </div>
+            <div style="flex:1; min-width:0;">
+              <p class="muted" style="margin:0 0 8px;">Scan with your tablet camera on the same Wi-Fi:</p>
+              <div class="code-box" id="wifi-url-box">Loading…</div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/mac.js"></script>
+</body>
+</html>

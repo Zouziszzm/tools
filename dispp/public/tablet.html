@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <title>Dispp Tablet — Mac Screen + S Pen</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="tablet-receiver">
+  <div id="tablet-stage" class="tablet-stage">
+    <!-- Zoomable/pannable mirror container -->
+    <div id="mirror-transform" class="mirror-transform">
+      <canvas id="mirror-canvas"></canvas>
+      <video id="mirror-video" autoplay playsinline muted style="display:none;"></video>
+    </div>
+
+    <!-- Waiting Overlay -->
+    <div id="waiting-overlay" class="waiting-overlay">
+      <img src="/icon.svg" alt="Dispp" width="60" height="60" />
+      <h2 id="waiting-title">Waiting for Mac Screen…</h2>
+      <p class="muted" style="max-width:340px;">
+        On your Mac, open <b>http://localhost:3456</b> and click <b>Start Screen Share</b>. Your Mac screen will appear here and your S Pen will write directly on it!
+      </p>
+      <div id="tablet-conn-badge" class="status-pill" style="margin-top:12px;">
+        <span class="status-dot"></span>
+        <span id="tablet-conn-text">Connecting…</span>
+      </div>
+    </div>
+
+    <!-- Compact Floating Control Pill -->
+    <div id="floating-hud" class="floating-hud">
+      <button id="hud-toggle" class="icon-btn" title="Collapse/Expand Controls">⚙️</button>
+      <div id="hud-items" class="hud-items">
+        <select id="finger-mode" title="What fingers do (S Pen always controls Mac)">
+          <option value="zoom">Fingers: Zoom/Pan View</option>
+          <option value="scroll">Fingers: Scroll Mac</option>
+          <option value="touch-click">Fingers: Click/Draw</option>
+          <option value="ignore">Fingers: Ignore (Palm Only)</option>
+        </select>
+        <button id="btn-reset-zoom" title="Reset Zoom to 100%">100%</button>
+        <button id="btn-fullscreen" title="Fullscreen">⛶</button>
+        <span id="hud-fps" class="hud-fps">0 fps</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/tablet.js"></script>
+</body>
+</html>

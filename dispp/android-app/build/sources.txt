@@ -1,0 +1,2 @@
+/Users/static/Documents/projects/dispp/android-app/src/com/dispp/tablet/MainActivity.java
+/Users/static/Documents/projects/dispp/android-app/build/gen/com/dispp/tablet/R.java
